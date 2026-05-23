@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: file-service-mysql
+    environment:
+      MYSQL_DATABASE: file_db
+      MYSQL_USER: file
+      MYSQL_PASSWORD: file
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Seoul
+    ports:
+      - "${FILE_SERVICE_DB_PORT:-3308}:3306"
+    volumes:
+      - file-service-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  file-service-mysql-data:
